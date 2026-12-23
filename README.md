@@ -38,7 +38,7 @@ Bolna, Deepgram nova-3 (speech to text), OpenAI gpt-4.1-mini, ElevenLabs (Englis
 ## Results and known limits
 
 - 17 of 18 tests pass and one passes in part. Tests marked "text chat" were typed, not spoken.
-- Reply delay: median 2.5 s, worst 4.0 s (15 turns, 5 calls), measured before the last prompt changes.
+- Reply delay: median 2.8 s, worst 4.9 s (17 turns, 6 calls).
 - A transfer has not been proven on a real phone call.
 - The 10-minute callback is only spoken. Nothing books it yet; a real launch needs a callback queue.
 - Seat numbers for each flight are mock data written in the prompt.

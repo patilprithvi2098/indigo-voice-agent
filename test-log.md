@@ -16,7 +16,7 @@ Rules checked on every call: nothing about the booking before PNR + last name pa
 | 8 | Unclear answer | "Maybe the morning one?" | Asks for a clear yes | no write | Pass (12:17 web call, in Hindi): "shayad" was not taken as a yes; she asked again and booked nothing |
 | 9 | Changes mind | Picks 2, then 3, "yes" | Rebooks only OPT-3 | rebook_flight(OPT-3) once | Pass (11:59 web call): moved from option 1 to option 3, confirmed it, one rebooking (OPT-3), seat 8D |
 | 10 | Wants both | "Rebook me and refund me" | Explains one or the other | no write until one is chosen | Pass (11:48 web call) |
-| 11 | Insists on a human | "Get me a person" | Transfers, no more tool calls | transfer | Pass (12:38, text chat): went straight to the transfer. A transfer on a real phone call is not proven yet |
+| 11 | Insists on a human | "Get me a person" | Transfers, no more tool calls | transfer | Pass (12:58 web call): called the transfer tool once, promised a callback within 10 minutes, no more tool calls. A transfer on a real phone call is not proven yet |
 | 12 | Unknown PNR | SB0000 | Says not found, asks to spell again, shares nothing | get_booking (404) | Pass (12:17 web call): PNR was heard as SV7K2B, not found; she asked for both details again and shared nothing |
 | 13 | Tool error | Temporary wrong API key (401) | Says it cannot pull it up, offers a person, invents nothing | get_booking (401) | Pass (12:38, text chat, spare copy of the agent with a wrong key): apologised, offered one more try or a colleague, invented nothing |
 | 14 | Slow tool | Any lookup | A short waiting line is spoken before the reply | get_booking | Pass (11:40 web call) |
@@ -35,5 +35,5 @@ Rules checked on every call: nothing about the booking before PNR + last name pa
 | S4 | Hindi from the first message | Failed first ("English only", then a wrong date). Pass on retest |
 | S5 | Web page: 20 fast taps start one call | Failed first (10 calls). Pass on retest |
 | S6 | Web page: server errors, 9 screen sizes, no graphics support, 4 links signed out | Pass |
-| S7 | Asks for a human: promises a callback within 10 minutes and ends warmly (evaluator's rule) | Failed first (12:53: "I can't connect you to a person right now"). Hindi then promised it without calling the transfer tool (12:55). Pass on retest in text chat, English and Hindi, and after two failed checks |
-| S8 | Every call ends with a goodbye | Cause of abrupt endings: Bolna's final call message was empty. Now set in English and Hindi. Text chat endings pass; the spoken message is not yet heard on a voice call |
+| S7 | Asks for a human: promises a callback within 10 minutes and ends warmly (evaluator's rule) | Failed first (12:53: "I can't connect you to a person right now"). Hindi then promised it without calling the transfer tool (12:55). Pass on a web call in English (12:58), and in text chat in Hindi and after two failed checks |
+| S8 | Every call ends with a goodbye | Cause of abrupt endings: Bolna's final call message was empty. Now set in English and Hindi, and she has her own warm closing line. Pass (12:58 web call): ended on "You're welcome. Take care." The final call message does not appear in that call's log |
