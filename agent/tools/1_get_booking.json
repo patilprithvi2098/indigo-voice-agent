@@ -1,0 +1,38 @@
+{
+  "name": "get_booking",
+  "description": "Call as soon as the passenger has given both the PNR and the last name. Verifies them and returns the cancelled flight. Must succeed before anything about the booking is said.",
+  "pre_call_message": {
+    "en": "Thank you. One moment while I pull up your booking.",
+    "hi": "Thank you. एक second रुकिए, मैं आपकी booking check कर रही हूँ।"
+  },
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "pnr": {
+        "type": "string",
+        "description": "The 6 character PNR, letters and digits joined, no spaces, for example SB7K2P."
+      },
+      "last_name": {
+        "type": "string",
+        "description": "Passenger's last name, for example Sharma."
+      }
+    },
+    "required": [
+      "pnr",
+      "last_name"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "GET",
+    "param": {
+      "pnr": "%(pnr)s",
+      "last_name": "%(last_name)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/airline/bookings",
+    "api_token": "Bearer ${SANDBOX_KEY}",
+    "headers": {
+      "X-Mesa-Soft-Errors": "1"
+    }
+  }
+}

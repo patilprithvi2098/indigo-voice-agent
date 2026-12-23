@@ -1,0 +1,38 @@
+{
+  "name": "rebook_flight",
+  "description": "Call only after the passenger chose one offered option with free seats and said a clear yes. Never after a refund.",
+  "pre_call_message": {
+    "en": "Great choice. I am moving you to that flight now.",
+    "hi": "ठीक है, मैं आपको इस flight पर book कर रही हूँ।"
+  },
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "pnr": {
+        "type": "string",
+        "description": "The 6 character PNR, letters and digits joined, no spaces, for example SB7K2P."
+      },
+      "option_id": {
+        "type": "string",
+        "description": "option_id from get_alternative_flights, for example OPT-1."
+      }
+    },
+    "required": [
+      "pnr",
+      "option_id"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "POST",
+    "param": {
+      "pnr": "%(pnr)s",
+      "option_id": "%(option_id)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/airline/rebook",
+    "api_token": "Bearer ${SANDBOX_KEY}",
+    "headers": {
+      "X-Mesa-Soft-Errors": "1"
+    }
+  }
+}

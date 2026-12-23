@@ -1,0 +1,27 @@
+{
+  "name": "transfer_to_human",
+  "key": "transfer_call",
+  "description": "Use this when the passenger insists on a human or asks for a callback, or verification has failed twice, or a system error blocks them and they want a person.",
+  "pre_call_message": {
+    "en": "Of course. I am passing you to a colleague now. You will get a callback within the next 10 minutes. Thank you for your patience, and take care.",
+    "hi": "जी, मैं आपकी request colleague को दे रही हूँ। आपको next ten minutes में callback आएगा। आपके patience के लिए thank you, अपना ध्यान रखिए।"
+  },
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "call_sid": {
+        "type": "string",
+        "description": "unique call id"
+      }
+    },
+    "required": [
+      "call_sid"
+    ]
+  },
+  "value": {
+    "method": "POST",
+    "url": null,
+    "api_token": null,
+    "param": "{\"call_transfer_number\": \"${TRANSFER_NUMBER}\", \"call_sid\": \"%(call_sid)s\"}"
+  }
+}

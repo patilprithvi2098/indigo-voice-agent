@@ -1,0 +1,32 @@
+{
+  "name": "refund_booking",
+  "description": "Call only after every offered flight was declined, you said the refund amount and asked \"Shall I go ahead?\", and the passenger's next reply was a clear yes. \"Refund me\" is a request, not the yes. Never after a rebooking.",
+  "pre_call_message": {
+    "en": "Understood. I am raising your refund now.",
+    "hi": "ठीक है, मैं आपका refund process कर रही हूँ।"
+  },
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "pnr": {
+        "type": "string",
+        "description": "The 6 character PNR, letters and digits joined, no spaces, for example SB7K2P."
+      }
+    },
+    "required": [
+      "pnr"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "POST",
+    "param": {
+      "pnr": "%(pnr)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/airline/refund",
+    "api_token": "Bearer ${SANDBOX_KEY}",
+    "headers": {
+      "X-Mesa-Soft-Errors": "1"
+    }
+  }
+}
