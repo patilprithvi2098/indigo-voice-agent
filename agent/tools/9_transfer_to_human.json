@@ -1,10 +1,10 @@
 {
   "name": "transfer_to_human",
   "key": "transfer_call",
-  "description": "Use this when the passenger insists on a human or asks for a callback, or verification has failed twice, or a system error blocks them and they want a person.",
+  "description": "Call this IMMEDIATELY, before writing any words, the moment the passenger asks for or insists on a human or asks for a callback, or verification has failed twice, or a system error blocks them and they want a person.",
   "pre_call_message": {
-    "en": "Of course. I am passing you to a colleague now. You will get a callback within the next 10 minutes. Thank you for your patience, and take care.",
-    "hi": "जी, मैं आपकी request colleague को दे रही हूँ। आपको next ten minutes में callback आएगा। आपके patience के लिए thank you, अपना ध्यान रखिए।"
+    "en": "Of course. I am passing you to a colleague now. You will get a callback within the next 10 minutes. Thank you for speaking with IndiGo.",
+    "hi": "जी, मैं आपकी request colleague को दे रही हूँ। आपको next ten minutes में callback आएगा। IndiGo Airlines से बात करने के लिए धन्यवाद।"
   },
   "parameters": {
     "type": "object",
